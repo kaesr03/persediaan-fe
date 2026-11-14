@@ -49,6 +49,10 @@ export default function AppLayout() {
   );
 }
 
+export function shouldRevalidate({ formMethod }) {
+  return Boolean(formMethod) && formMethod.toLowerCase() !== 'get';
+}
+
 export async function loader() {
   try {
     const URL = import.meta.env.VITE_BACKEND_API;

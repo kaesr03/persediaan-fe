@@ -1,6 +1,9 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 
-import AppLayout, { loader as layoutLoader } from './ui/AppLayout';
+import AppLayout, {
+  loader as layoutLoader,
+  shouldRevalidate as layoutShouldRevalidate,
+} from './ui/AppLayout';
 import LandingPage from './ui/LandingPage';
 import Error from './ui/Error';
 import Product, {
@@ -99,6 +102,7 @@ const router = createBrowserRouter([
 
   {
     element: <AppLayout />,
+    shouldRevalidate: layoutShouldRevalidate,
     errorElement: <Error />,
     loader: layoutLoader,
     children: [
