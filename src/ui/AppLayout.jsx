@@ -55,6 +55,7 @@ export function shouldRevalidate({ formMethod }) {
 
 export async function loader() {
   try {
+    console.log('APP LOADER JALAN');
     const URL = import.meta.env.VITE_BACKEND_API;
 
     const API_URL = URL || 'http://localhost:8000';

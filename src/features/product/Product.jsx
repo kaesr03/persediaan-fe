@@ -67,6 +67,7 @@ export default function Product() {
               const v = e.target.value;
               setValue(v);
 
+              //debouncing
               clearTimeout(timeoutRef.current);
               timeoutRef.current = setTimeout(() => {
                 if (!v) {
